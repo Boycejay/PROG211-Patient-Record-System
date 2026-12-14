@@ -1,147 +1,219 @@
-Patient Record Management System
+# Lumley Hospital Management System
 
-Module: PROG211 – Object-Oriented Programming 1
-Domain: Health
-Language: Python
-Development environment: PyCharm
+## 1. Project Overview
 
-1. Project Overview
+The **Lumley Hospital Management System** is a desktop-based application developed to support the management of hospital activities. The system is designed to make hospital operations more organised, efficient, and easier to manage.
 
-The Patient Record Management System is a simple, menu-driven Python application created for an introductory object-oriented programming assignment. It demonstrates how classes, objects, methods, and lists can be used to manage basic patient and doctor records.
+It provides a central application for handling patient information, doctor records, appointments, payments, and other important hospital activities.
 
-This is an educational prototype only. It is not intended for real clinical use. Use fictional sample data for demonstrations and testing.
+This project was developed as part of an academic software development project.
 
-2. Features
+## 2. Project Objectives
 
-• Register a patient
-• Display all registered patients
-• Search for a patient by ID
-• Update a patient’s medical condition
-• Register a doctor
-• Display registered doctors
-• Assign a doctor to a patient
-• Display the patients assigned to a doctor
-• Display the total number of patients
-• Validate patient age and prevent duplicate patient/doctor IDs
-• Prevent duplicate entries in a doctor’s patient list
+The main objectives are to:
 
-3. Object-Oriented Programming Concepts
+- Improve the management of hospital records.
+- Store and retrieve patient information efficiently.
+- Manage doctor and department information.
+- Schedule and monitor patient appointments.
+- Record and track patient payments.
+- Reduce manual record-keeping.
+- Improve the organisation and accessibility of hospital information.
 
-Patient class
+## 3. Technologies Used
 
-Stores a patient’s ID, name, age, gender, medical condition, blood group, and assigned doctor.
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| PyQt6 | Graphical User Interface (GUI) |
+| PostgreSQL | Database management |
+| psycopg2 | Python-PostgreSQL connection |
+| python-dotenv | Environment variable management |
+| PyCharm | Development environment |
+| Git and GitHub | Version control and collaboration |
 
-Methods include:
+## 4. Main System Features
 
-• display_info() — displays a patient’s information
-• update_record() — updates the patient’s medical condition
-• assign_doctor() — assigns a doctor to the patient
-• show_total_patients() — a class method that displays the total number of patient objects created
+The application includes the following modules:
 
-Doctor class
+### Patient Management
+- Register new patients.
+- Store patient information.
+- View and retrieve patient records.
 
-Stores a doctor’s ID, name, specialization, department, and assigned patients.
+### Doctor Management
+- Register doctor information.
+- Manage doctor details.
+- View registered doctors.
 
-Methods include:
+### Department Management
+- Store hospital department information.
+- Retrieve department records.
 
-• display_info() — displays a doctor’s information
-• add_patient() — adds a patient object to the doctor’s patient list
-• display_patients() — displays the patients assigned to the doctor
+### Appointment Management
+- Register patient appointments.
+- View appointment records.
+- Update appointment status.
 
-Data structures and object interaction
+### Payment Management
+- Record patient payments.
+- Track payment references and statuses.
+- Search payment records.
+- Display payment summaries.
 
-Python lists store multiple patient and doctor objects. When a doctor is assigned to a patient, the Patient object stores the Doctor object and the Doctor object stores the Patient object in its patient list.
+## 5. Database Design
 
-4. Requirements
+The system uses PostgreSQL as its database management system.
 
-• Python 3
-• PyCharm or another Python IDE
+The database is named:
 
-No third-party Python packages are required.
+`lumleyhospitaldb`
 
-5. How to Run the Program in PyCharm
+The database uses a schema named:
 
-1. Download or clone this repository to your computer.
-2. Open PyCharm.
-3. Choose File → Open and select the project folder.
-4. Open patient_record_system.py.
-5. Click the green Run button, or right-click the file and choose Run ‘patient_record_system’.
-6. Use the numbered menu in the Run window. Enter a menu number when prompted.
+`hospital`
 
-6. Example Run
+The core database tables include:
 
-A sample interaction may look like this:
+1. users
+2. departments
+3. patients
+4. doctors
+5. appointments
+6. medical_records
+7. medications
+8. payments
+9. prescriptions
+10. prescription_items
 
-PATIENT RECORD MANAGEMENT SYSTEM
-1. Add Patient
-2. Display All Patients
-3. Search Patient
-4. Update Patient Record
-5. Add Doctor
-6. Display Doctors
-7. Assign Doctor to Patient
-8. Show Total Patients
-9. Display Doctor's Patients
-10. Exit
-Enter your choice: 1
+The database uses primary keys, foreign keys, constraints, and relationships to organise and maintain data integrity.
 
-Enter Patient ID: P001
-Enter Patient Name: John Kamara
-Enter Age: 25
-Enter Gender: Male
-Enter Medical Condition: Malaria
-Enter Blood Group: O+
+## 6. Object-Oriented Programming
 
-Patient added successfully!
+The application demonstrates important Object-Oriented Programming concepts, including:
 
-The names and details above are fictional examples. All data is held in memory while the program is running. Records are not saved after the program exits.
+- **Classes:** The `HospitalManagementSystem` class groups the application's interface and functionality.
+- **Objects:** An instance of the main class represents the running application.
+- **Inheritance:** The main application class inherits from `QMainWindow`.
+- **Constructors:** The `__init__()` method initialises the application.
+- **Methods:** Methods organise operations such as patient registration, appointment management, and payment processing.
+- **Encapsulation:** Related application data and operations are organised within the class.
 
-7. Digital Public Goods Considerations
+## 7. Project Structure
 
-• Open and reusable code: The Python source is organized and commented so learners can study and adapt it.
-• Privacy: Demonstrations should use fictional data, not real patient records.
-• Modularity: Separate classes and functions make the program easier to understand and extend.
-• Accessibility: A simple text-based menu keeps the program lightweight and does not require additional libraries.
-
-This project is a classroom prototype and does not implement production security features such as authentication, encryption, role-based access, or permanent database storage.
-
-8. Testing
-
-|Test|Action                         |Expected result                                  |
-|----|-------------------------------|-------------------------------------------------|
-|1   |Add a patient                  |Patient is added successfully                    |
-|2   |Display all patients           |Registered patients are displayed                |
-|3   |Search using a valid patient ID|Matching patient is displayed                    |
-|4   |Search using an unknown ID     |“Patient not found” message appears              |
-|5   |Update a patient’s condition   |Updated condition is used for the current session|
-|6   |Add a doctor                   |Doctor is added successfully                     |
-|7   |Assign a doctor to a patient   |The patient and doctor are linked                |
-|8   |Display a doctor’s patients    |Assigned patients are displayed                  |
-|9   |Show total patients            |Class method displays the patient count          |
-|10  |Enter invalid age or menu input|A validation or error message appears            |
-
-Run these tests yourself and record the actual results. Capture screenshots from PyCharm for the assignment evidence.
-
-9. Project Files
-
+```text
 PROG211_Patient_Record_System/
-├── patient_record_system.py
+│
+├── database.py
+├── hospital_app.py
+├── main.py
+├── patient_manager.py
+├── test_connection.py
+├── test_patients.py
+├── screenshot.py
 ├── README.md
-└── PROG211_Patient_Record_Management_System_Report.docx
+├── .gitignore
+│
+└── .venv/
+```
 
-The report file is optional for the repository if your lecturer requests it separately. Check the submission instructions before uploading documents.
+Note: The `.venv` folder is a local Python virtual environment and should not be uploaded to GitHub.
 
-10. Limitations and Future Improvements
+## 8. Installation and Setup
 
-• Records are temporary and are lost when the program exits.
-• There is no login or user-role system.
-• The program uses a command-line interface.
-• Future versions could add a database, authentication, stronger input validation, automated unit tests, and a graphical user interface.
+### Requirements
 
-11. Author
+Before running the application, install:
 
-Student project for PROG211 – Object-Oriented Programming 1.
+- Python 3.13 or a compatible version.
+- PostgreSQL.
+- PyCharm or another Python IDE.
 
-12. License
+### Step 1: Clone the Repository
 
-No license has been selected for this project yet. If you want others to reuse or distribute the code, choose a license and add its license file after confirming the requirements with your lecturer.
+```bash
+git clone https://github.com/Boyceyjay/PROG211-Patient-Record-System.git
+```
+
+### Step 2: Open the Project
+
+Open the cloned project folder in PyCharm.
+
+### Step 3: Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### Step 4: Install Dependencies
+
+```bash
+pip install PyQt6 psycopg2-binary python-dotenv
+```
+
+### Step 5: Configure PostgreSQL
+
+1. Install and start PostgreSQL.
+2. Create the `lumleyhospitaldb` database.
+3. Configure the database connection according to the settings expected by `database.py`.
+4. Create the required `hospital` schema and tables.
+5. Configure your database credentials locally.
+
+**Security:** Keep database passwords and other private credentials in your local `.env` file. Never upload this file to GitHub.
+
+### Step 6: Run the Application
+
+Run:
+
+```bash
+python main.py
+```
+
+If your project uses a different entry point, use the appropriate application startup file.
+
+## 9. Testing
+
+The project includes test files:
+
+- `test_connection.py`
+- `test_patients.py`
+
+These files support testing of database connectivity and patient-related operations.
+
+## 10. Version Control and Collaboration
+
+Git and GitHub are used to manage the project's source code and development history.
+
+GitHub also allows team members to collaborate, review code changes, and contribute to the project.
+
+## 11. Future Improvements
+
+Possible future improvements include:
+
+- User authentication and role-based access control.
+- Improved reporting and analytics.
+- Automated appointment reminders.
+- More advanced patient search and filtering.
+- Enhanced data backup and recovery.
+- Improved security and audit functionality.
+
+## 12. Conclusion
+
+The Lumley Hospital Management System demonstrates how Python, PyQt6, and PostgreSQL can be combined to develop a desktop-based hospital management application.
+
+The project applies database management principles and Object-Oriented Programming concepts to organise important hospital operations.
+
+---
+
+**Project Name:** Lumley Hospital Management System  
+**Programming Language:** Python  
+**GUI Framework:** PyQt6  
+**Database:** PostgreSQL  
+**Development Environment:** PyCharm  
+**Version Control:** Git and GitHub
