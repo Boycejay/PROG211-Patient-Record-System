@@ -117,8 +117,8 @@ This project is a classroom prototype and does not implement production security
 |6   |Add a doctor                   |Doctor is added successfully                     |
 |7   |Assign a doctor to a patient   |The patient and doctor are linked                |
 |8   |Display a doctor’s patients    |Assigned patients are displayed                  |
-|9   |Show total patients            |Class method displays the patient count          |
-|10  |Enter invalid age or menu input|A validation or error message appears            |
+|9   |Show total patients            |Class method displays the patient count.          |
+|10  |Enter invalid age or menu input|A validation or error message appears.           |
 
 Run these tests yourself and record the actual results. Capture screenshots from PyCharm for the assignment evidence.
 
