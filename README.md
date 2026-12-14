@@ -68,7 +68,7 @@ No third-party Python packages are required.
 5. Click the green Run button, or right-click the file and choose Run ‘patient_record_system’.
 6. Use the numbered menu in the Run window. Enter a menu number when prompted.
 
-6. Example Run
+6. And Run
 
 A sample interaction may look like this:
 
