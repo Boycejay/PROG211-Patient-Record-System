@@ -145,3 +145,5 @@ Student project for PROG211 – Object-Oriented Programming 1.
 12. License
 
 No license has been selected for this project yet. If you want others to reuse or distribute the code, choose a license and add its license file after confirming the requirements with your lecturer.
+Thank you.
+
